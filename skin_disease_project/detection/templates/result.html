@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url("{% static 'images/laughing_woman_bg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 0 8px #000;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ddd;
+        }
+
+        .result strong {
+            color: #00d9ff;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #00d9ff;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #00d44a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Prediction Result</h1>
+
+        
+
+        <div class="result">
+            <p><strong>Disease Predicted:</strong> {{ prediction }}</p>
+            <p><strong>Confidence:</strong> {{ confidence }}%</p>
+            <p><strong>Recommended Doctor:</strong> {{ doctor }}</p>
+        </div>
+
+        <a class="back-btn" href="{% url 'predict' %}"> Try Another Image</a>
+
+    </div>
+</body>
+</html>
